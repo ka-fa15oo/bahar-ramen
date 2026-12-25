@@ -2,11 +2,11 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Bahar Ramen</title>
+<title>Özmen Ramencilik</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="simge-180.png"><link rel="icon" href="simge-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bahar Ramen"><meta name="theme-color" content="#0b4b52">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Özmen Ramen"><meta name="theme-color" content="#0b4b52">
 <style>
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
@@ -244,8 +244,8 @@ function salon(){
   rr(-6,48,W+12,18,0,'#7c3a22');
   for(let i=0;i<5;i++){const x=i*80;pa(`M${x} 64H${x+80}V88Q${x+40} ${95+Math.sin(T*1.5+i)*3} ${x} 88Z`,i%2?'#fff0d2':'#d8352a')}
   if(r.sus>0)for(const x of[22,378])at(x,94,.9,()=>{ln([[0,-14],[0,0]]);el(0,18,15,19,'#ff5b3a');for(const i of[-7,1,9])ln([[-13,18+i],[13,18+i]],'#b02a18',2);rr(-7,-3,14,5,1,INK,0);rr(-7,35,14,5,1,INK,0)},Math.sin(T*1.3+x)*.06);
-  if(r.sus>3){g.save();g.shadowColor='#4ff5ff';g.shadowBlur=calm?6:8+Math.sin(T*4)*3;tx('BAHAR RAMEN',200,57,15,'#c9fdff');g.restore()}
-  else tx('Bahar Ramen',200,57,14,'#fff0d2');
+  if(r.sus>3){g.save();g.shadowColor='#4ff5ff';g.shadowBlur=calm?6:8+Math.sin(T*4)*3;tx('ÖZMEN RAMENCİLİK',200,57,15,'#c9fdff');g.restore()}
+  else tx('Özmen Ramencilik',200,57,14,'#fff0d2');
 }
 const kediBiblo=(x,y,s,tepsi_)=>res(tepsi_?'garson':'s-kedi',x,y+30*s,(tepsi_?74:66)*s,{ay:1,sy:1+Math.sin(T*3)*.015})||at(x,y,s,()=>{el(0,8,18,22,'#fff');pa('M-15 -14L-13 -32L-2 -24Z','#fff');pa('M15 -14L13 -32L2 -24Z','#fff');el(0,-12,17,14,'#fff');el(-6,-13,2,3,INK,0);el(6,-13,2,3,INK,0);ln([[-9,2],[9,2]],'#d8352a',5);el(0,5,4,4,'#ffc233',2);if(tepsi_){rr(-26,-40,52,6,3,'#8c98a4',2.5);ln([[16,0],[18,-34]],INK,8);ln([[16,0],[18,-34]],'#fff',4)}else at(17,-6,1,()=>rr(-5,-24,10,26,5,'#fff'),Math.sin(T*3)*.3)});
 const YERI=[[-.19,-.05],[.19,-.05],[0,.075],[-.25,.06],[.25,.06],[0,-.09],[-.12,.11],[.13,.11]];
@@ -453,7 +453,7 @@ function finale(){mode='final';S.gun=S.son;$('menuBtn').hidden=true;kapat();$('m
   panel("İstanbul'a indin!",`${S.kase||0} kâse ramen yaptın, en iyi serin ×${S.enS||0}, ${topY()} yıldız topladın.\nBahar: “Abi İstanbul ya”\nErdem: “İstanbulasamak”`,[['Mutfak açık kalsın, devam et','r',gunBasla],['Günler','s',gunler]])}
 let T0=0;
 const FOTO=[['sumo',36,-64],['uzayli',100,-66],['memur',166,-66],['teyze',234,-62],['ogrenci',300,-66],['kaptan',364,-66],['sargi',98,0],['rock',302,0],['sopar',32,0],['kedi',368,0],['cift',200,2]];
-function finalD(){salon();const y=cizgi(),t=T-T0,ks=.5*cl(y/300,.8,1.1);
+function finalD(){salon();const y=cizgi(),t=T-T0,ks=.5*cl(y/300,.8,1.1);rr(98,4,196,30,8,'#7c3a22');tx('ÖZMEN RAMENCİLİK',196,20,17,'#ffd02e','center',INK);
   FOTO.forEach(([k,x,d],i)=>{const a=cl((t-.12*i)/.35,0,1),z=(1-a)*(1-a);if(a>0)at(x,y+d*ks*2+z*150,ks,()=>kisi(k,0,0,2))});tezgah(y+24);bar_(y);
   for(let i=0;i<44;i++){const h=n=>{const v=Math.sin(i*n)*43758.5;return v-Math.floor(v)},q=h(12.99),v=30+q*50,yy=(t*v+h(78.23)*H*.62)%(H*.62),x=h(37.72)*W+Math.sin(t*1.3+i)*14;g.save();g.translate(x,yy);g.rotate(t*(1+q)+i);g.fillStyle=['#ffb7cf','#ff8fb3','#ffe14a','#7ed0c8','#fff'][i%5];g.beginPath();g.ellipse(0,0,5,3,0,0,7);g.fill();g.restore()}
   const f=t-2.1;if(f>0&&f<.45&&!calm){g.fillStyle=`rgba(255,255,255,${.85*(1-f/.45)})`;g.fillRect(0,0,W,H)}}
@@ -585,8 +585,8 @@ function anaD(){salon();const y=cizgi(),t=T-anaT,L=anaLaf(),gul=t<1.6?1:0,h=Math
   res('y-hirsiz',58,y+4+(calm?0:Math.sin(T*1.1)*5),74,{ay:1});
   tezgah(y+24);bar_(y);kase(ex,y-14,.78,{ust:['et','yumurta','nori','misir'],cor:'sade'});
   // tabela
-  const by=52;for(const x of[96,304])ln([[x,28],[x,by+6]],'#4a2a18',4);rr(46,by,308,70,14,'#7c3a22');rr(53,by+7,294,56,9,'#a8532b',2);
-  g.save();g.lineJoin='round';tx('Bahar Ramen',200,by+36,43,'#fff0d2','center',INK);g.restore();
+  const by=52;for(const x of[96,304])ln([[x,28],[x,by+6]],'#4a2a18',4);rr(62,by,276,92,14,'#7c3a22');rr(69,by+7,262,78,9,'#a8532b',2);
+  g.save();g.lineJoin='round';tx('ÖZMEN',200,by+35,42,'#fff0d2','center',INK);tx('RAMENCİLİK',200,by+69,25,'#ffd02e','center',INK);g.restore();
   // balon
   const z=17,bx=14,bw=Math.min(212,W-bx*2);g.font=`700 ${z}px ui-rounded,"SF Pro Rounded","Trebuchet MS",Nunito,sans-serif`;const S_=[''];for(const k of L.split(' ')){const m=(S_.at(-1)+' '+k).trim();if(g.measureText(m).width>bw-28&&S_.at(-1))S_.push(k);else S_[S_.length-1]=m}
   const w=Math.max(...S_.map(l=>g.measureText(l).width))+28,bh=S_.length*22+22,Y=y-h*.62-bh*.55,a=calm?1:cl(t/.18,0,1),X=bx+(bw-w)/2;
@@ -625,7 +625,7 @@ gunBasla();ana();Promise.race([yuklen,new Promise(r=>setTimeout(r,2500))]).then(
 window.oyun={de:s=>de(s),yer:{tepsi:k=>tepsi(k),istL:()=>istL(),istX:i=>istX(i),sira:()=>sira(),oX:i=>oX(i),sX:i=>sX(i),hirY:()=>hirY(),kaY:()=>kaY()},S,get R(){return R},get mode(){return mode},adim,ciz,gunBasla,dukkan,koy,ver,ocakBas,fritBas,cayBas,corBas,kovala,copAt,kaseBas,gunler,olay,sahne,rota,finale,ana,OLAY,HEDEF,mola,eksik,olur,ramBas,uyar,acik,corlar,pismeS,gyS,cayS,kX,cizgi,YUK,get H(){return H},var_,set mod(m){mode=m}};
 }
 </script>
-<script>if('serviceWorker'in navigator){const ilk=!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});navigator.serviceWorker.ready.then(()=>{window.internetsiz=true;if(ilk&&oyun.mode=='ram')setTimeout(()=>oyun.de('Oyun telefona indi, internetsiz açılır'),1500)})}
+<script>if('serviceWorker'in navigator){const ilk=!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});let yeni=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!ilk&&!yeni&&oyun.mode=='ana'){yeni=1;location.reload()}});navigator.serviceWorker.ready.then(()=>{window.internetsiz=true;if(ilk&&oyun.mode=='ram')setTimeout(()=>oyun.de('Oyun telefona indi, internetsiz açılır'),1500)})}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();</script>
 </body>
 </html>
