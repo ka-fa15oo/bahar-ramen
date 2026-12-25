@@ -295,14 +295,14 @@ const SAHNE={
   7:[[1,'cift',[['bahar','Bi tane daha yer miyiz?'],['erdem','Ben zaten seninkini yiyorum']]],
      [6,'sumo',[['sumo','Diyetteyim, o yüzden iki tane']]]],
   8:[[3,'cift',[['bahar','Offff doydum'],['erdem','Tatlı?'],['bahar','Tamam']]]]};
-// Tek gelen Erdem (3 günde bir, son müşteri) sırayla söyler
+// Tek gelen Erdem (2 günde bir, son müşteri) sırayla söyler
 const ERDEM=['Ramen güzel de şef daha güzel ;)','Şef, menüde sen var mısın?','Tek gözüm var, o da sende','Bahşiş olarak numaramı bırakıyorum ;)','Hesabı öpücükle ödesem olur mu?','Ben aslında tokum, şefi görmeye geldim','Göz kırptım ama anlaşılmadı galiba'];
 const HEPSI=Object.values(SAHNE).flat();
 const sahne=n=>SAHNE[n]||[1,6].map((y,i)=>{const q=HEPSI[(n*2+i)%HEPSI.length];return[y,q[1],q[2]]}); // sonraki günlerde sırayla döner
 function gunBasla(){
   const g0=S.gun,ol=olay(g0),n0=Math.min(24,7+g0),n=n0+(ol=='festival'?4:0),L=[];let hv=[];
   for(let i=0;i<n;i++){if(!hv.length)hv=['memur','sumo','kedi','teyze','ogrenci'].concat(g0>3?['kaptan']:[],g0>4?['uzayli']:[],g0>5?['rock']:[]).sort(()=>Math.random()-.5);L.push(hv.pop())}
-  if(g0>4&&g0%2)L[2]='balik';if(g0%3==0)L[n-1]='erdem';const soz={};for(const[i,k,q]of sahne(g0)){L[i]=k;soz[i]=q}L.forEach((k,i)=>{if(k=='erdem'&&!soz[i])soz[i]=[['erdem',ERDEM[(g0/3-1)%ERDEM.length]]]});
+  if(g0>4&&g0%2)L[2]='balik';if(g0%2==0)L[n-1]='erdem';const soz={};for(const[i,k,q]of sahne(g0)){L[i]=k;soz[i]=q}L.forEach((k,i)=>{if(k=='erdem'&&!soz[i])soz[i]=[['erdem',ERDEM[(g0/2-1)%ERDEM.length]]]});
   const top=(1+Math.min(4,1.8+g0*.35))/2,ort=14+4*top+(g0>=CAYG?2:0)+(g0>=GYG?3.5:0);
   R={L,soz,n,i:0,ara:.4,t:0,kol:Array(S.r.tab).fill(null),oc:Array.from({length:S.r.ocak},()=>({f:'bos',t:0})),fr:Array.from({length:g0>=GYG?S.r.frit:0},()=>({f:'bos',t:0})),cy:g0>=CAYG?{f:'bos',t:0}:null,gy:0,ca:0,
     ks:Array(S.r.kase).fill(null),sec:0,sat:0,bah:0,cop:0,kac:0,seri:0,st:0,enS:0,not:'',nt:0,gt:0,gx:200,yok:{},hir:null,hz:rnd(9,14),bitti:false,
