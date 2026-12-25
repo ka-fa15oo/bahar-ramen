@@ -288,7 +288,7 @@ const sahne=n=>{const L=SAHNE[n]||(n%2?[]:[Object.values(SAHNE).flat()[(n/2|0)%O
 function gunBasla(){
   const g0=S.gun,ol=olay(g0),n0=Math.min(24,7+g0),n=n0+(ol=='festival'?4:0),L=[];let hv=[];
   for(let i=0;i<n;i++){if(!hv.length)hv=['memur','sumo','kedi','teyze','ogrenci'].sort(()=>Math.random()-.5);L.push(hv.pop())}
-  if(g0>4&&g0%2)L[2]='balik';if(g0%3==0)L[n-1]='erdem';const soz={};for(const[i,k,q]of sahne(g0)){L[i]=k;soz[i]=q}
+  if(g0>4&&g0%2)L[2]='balik';if(g0%3==0)L[n-1]='erdem';const soz={};for(const[i,k,q]of sahne(g0)){L[i]=k;soz[i]=q}L.forEach((k,i)=>{if(k=='erdem'&&!soz[i])soz[i]=[['erdem','Ramen güzel de şef daha güzel ;)']]});
   const top=(1+Math.min(4,1.8+g0*.35))/2,ort=14+4*top+(g0>=CAYG?2:0)+(g0>=GYG?3.5:0);
   R={L,soz,n,i:0,ara:.4,t:0,kol:Array(S.r.tab).fill(null),oc:Array.from({length:S.r.ocak},()=>({f:'bos',t:0})),fr:Array.from({length:g0>=GYG?S.r.frit:0},()=>({f:'bos',t:0})),cy:g0>=CAYG?{f:'bos',t:0}:null,gy:0,ca:0,
     ks:Array(S.r.kase).fill(null),sec:0,sat:0,bah:0,cop:0,kac:0,seri:0,st:0,enS:0,not:'',nt:0,gt:0,gx:200,yok:{},hir:null,hz:rnd(9,14),bitti:false,
