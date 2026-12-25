@@ -513,7 +513,9 @@ $('menuBtn').onclick=e=>{e.currentTarget.blur();dur()};
 $('sesBtn').onclick=e=>{ses=!ses;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(_){ses=false}const b=e.currentTarget;b.textContent=ses?'Ses açık':'Ses kapalı';b.setAttribute('aria-pressed',ses);b.blur();bip(600)};
 
 /* ---------- döngü ---------- */
-function boy(){const w=Math.min(innerWidth,innerHeight/1.55),h=innerHeight,s=$('stage').style;s.width=w+'px';s.height=h+'px';H=W*h/w;const d=Math.min(3,devicePixelRatio||1);cv.width=w*d;cv.height=h*d}
+// iPhone ana ekranından açılınca iOS üst kenarı bulandırır, altta da çizgi vardır
+const KU=navigator.standalone?30:0,KA=navigator.standalone?16:0;
+function boy(){const h=innerHeight-KU-KA,w=Math.min(innerWidth,h/1.55),s=$('stage').style;document.body.style.padding=`${KU}px 0 ${KA}px`;s.width=w+'px';s.height=h+'px';H=W*h/w;const d=Math.min(3,devicePixelRatio||1);cv.width=w*d;cv.height=h*d}
 addEventListener('resize',boy);boy();
 let son=0;
 function adim(dt){
