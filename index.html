@@ -578,7 +578,7 @@ function ana(){mode='ana';paused=false;S.gun=S.son=S.son||S.gun;anaI=-1;anaT=T;
   panel('','',[S.son>1?['Devam et','r',guncel,S.son<=SON_GUN?`Gün ${S.son}/${SON_GUN}`:`${S.son}. gün`]:['Dükkânı aç','r',guncel],['Nasıl oynanır?','t',nasil],...(S.son>1?[['Günler','s',gunler],['Baştan başla','s',()=>sifirla(ana)]]:[])],0,'ana'+(S.son>1?' dort':''));
   const p=document.createElement('p');p.className='not';p.textContent=anaNot();$('panel').querySelector('h1').remove();$('panel').append(p);$('menuBtn').hidden=true}
 const nasil=()=>panel('Anlatıyorum şef','Tencereye dokun, erişte pişsin.\nPişince yine dokun, kâseye gelsin.\nBalondaki malzemeleri koy, müşteriye dokun.\nParayı topla, yer açılsın.\nYanlış mı koydun? Kâseye dokun, geri al.\nKirayı çıkarırsak gerisi keyif.',[['Anladım','r',ana]]);
-function anaD(){salon();const y=cizgi(),t=T-anaT,L=anaLaf(),gul=t<1.6?1:0,h=Math.min(270,y-150),ex=278,zip=calm?0:gul*Math.abs(Math.sin(t*7))*8*Math.max(0,1-t/1.6);
+function anaD(){if(T-anaT>(anaI<0?6.5:4.5)){anaI++;anaT=T}salon();const y=cizgi(),t=T-anaT,L=anaLaf(),gul=t<1.6?1:0,h=Math.min(270,y-150),ex=278,zip=calm?0:gul*Math.abs(Math.sin(t*7))*8*Math.max(0,1-t/1.6);
   const q=document.querySelector('#panel .not'),n=anaNot();if(q&&q.textContent!=n)q.textContent=n;
   g.fillStyle='rgba(20,8,4,.22)';g.fillRect(0,0,W,y);
   if(var_('k-ana0')){golge(ex,y+2,90,14,.35);res('k-ana'+gul,ex,y+22-zip,h*IM['k-ana0'].w/IM['k-ana0'].h,{ay:1,ax:.5,d:calm?0:Math.sin(T*1.7)*.018})}
@@ -589,8 +589,8 @@ function anaD(){salon();const y=cizgi(),t=T-anaT,L=anaLaf(),gul=t<1.6?1:0,h=Math
   g.save();g.lineJoin='round';tx('ÖZMEN',200,by+35,42,'#fff0d2','center',INK);tx('RAMENCİLİK',200,by+69,25,'#ffd02e','center',INK);g.restore();
   // balon
   const z=17,bx=14,bw=Math.min(212,W-bx*2);g.font=`700 ${z}px ui-rounded,"SF Pro Rounded","Trebuchet MS",Nunito,sans-serif`;const S_=[''];for(const k of L.split(' ')){const m=(S_.at(-1)+' '+k).trim();if(g.measureText(m).width>bw-28&&S_.at(-1))S_.push(k);else S_[S_.length-1]=m}
-  const w=Math.max(...S_.map(l=>g.measureText(l).width))+28,bh=S_.length*22+22,Y=y-h*.62-bh*.55,a=calm?1:cl(t/.18,0,1),X=bx+(bw-w)/2;
-  at(X+w,Y+bh*.7,.7+.3*a,()=>{g.translate(-X-w,-Y-bh*.7);pa(`M${X+w-6} ${Y+bh*.52}L${X+w+20} ${Y+bh*.66}L${X+w-6} ${Y+bh*.78}Z`,'#fff');rr(X,Y,w,bh,16,'#fff');g.fillStyle='#fff';g.fillRect(X+w-9,Y+bh*.55,7,bh*.2);S_.forEach((l,i)=>tx(l,X+w/2,Y+22+i*22,z))})}
+  const w=Math.max(130,...S_.map(l=>g.measureText(l).width))+28,bh=S_.length*22+36,Y=y-h*.62-bh*.55,a=calm?1:cl(t/.18,0,1),X=bx+(bw-w)/2;
+  at(X+w,Y+bh*.7,.7+.3*a,()=>{g.translate(-X-w,-Y-bh*.7);pa(`M${X+w-6} ${Y+bh*.52}L${X+w+20} ${Y+bh*.66}L${X+w-6} ${Y+bh*.78}Z`,'#fff');rr(X,Y,w,bh,16,'#fff');g.fillStyle='#fff';g.fillRect(X+w-9,Y+bh*.55,7,bh*.2);S_.forEach((l,i)=>tx(l,X+w/2,Y+22+i*22,z));tx('dokun, devam edeyim',X+w/2,Y+bh-14,11.5,'#8a6a58')})}
 function dur(){if(mode!='ram'||R.bitti||paused)return;paused=true;mola()}
 
 /* ---------- giriş ---------- */
