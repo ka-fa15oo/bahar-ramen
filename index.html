@@ -259,7 +259,7 @@ function kase(x,y,s,o={}){const w=158*s,kr='kap-ramen'+(o.cor&&o.cor!='sade'?'-'
   pa('M-74 0C-72 56-42 66-30 68H30C42 66 72 56 74 0C60 32-60 32-74 0Z',o.renk||'#d8352a');
   g.save();g.beginPath();g.rect(-70,24,140,30);g.clip();for(let i=-2;i<=2;i++)rr(i*27-8,38,16,11,1,null,2.5);g.restore();
 })}
-const pismeS=()=>Math.max(2.1,4-S.gun*.14), payS=()=>Math.max(1.8,4.6-S.gun*.22)*(S.r.agir?1.6:1);
+const pismeS=()=>Math.max(2.1,4-S.gun*.14), payS=()=>Math.max(2.5,5-S.gun*.18)*(S.r.agir?1.6:1);
 const gyS=3, gyP=()=>Math.max(2,4-S.gun*.12)*(S.r.agir?1.6:1), cayS=2.2;
 // günün olayı: [ad, yarın cümlesi, gün başı cümlesi]
 const OLAY={yagmur:['Yağmurlu gün','yağmur var, herkes içini ısıtacak çorba isteyecek.','Yağmur var, herkes sıcak çorba istiyor'],
@@ -307,8 +307,8 @@ function gunBasla(){
   R={L,soz,n,i:0,ara:.4,t:0,kol:Array(S.r.tab).fill(null),oc:Array.from({length:S.r.ocak},()=>({f:'bos',t:0})),fr:Array.from({length:g0>=GYG?S.r.frit:0},()=>({f:'bos',t:0})),cy:g0>=CAYG?{f:'bos',t:0}:null,gy:0,ca:0,
     ks:Array(S.r.kase).fill(null),sec:0,sat:0,bah:0,cop:0,kac:0,seri:0,st:0,enS:0,not:'',nt:0,gt:0,gx:200,yok:{},hir:null,hz:rnd(9,14),bitti:false,
     ol,gur:ol=='gurme'?Math.floor(n*rnd(.3,.85)):-1,not_:'',
-    kira:Math.round(n0*ort*Math.min(1.12,.46+g0*.055)*Math.max(.25,1-.2*(S.ind||0))/5)*5};
-  R.hed=Math.round(R.kira/Math.max(.25,1-.2*(S.ind||0))*(g0<9?1.4:1.2)/10)*10;
+    kira:Math.round(n0*ort*Math.min(.8,.42+g0*.026)*Math.max(.25,1-.3*(S.ind||0))/5)*5};
+  R.hed=Math.round(R.kira/Math.max(.25,1-.3*(S.ind||0))*(g0<9?1.55:1.5)/10)*10;
   mode='ram';kapat();pop(`${g0}. gün, kira ${R.kira} lira`,200,cizgi()+110,'#ffe14a');
   if(ol){pop(OLAY[ol][0]+'!',200,cizgi()+160,'#fff');R.not=OLAY[ol][2];R.nt=5}
 }
@@ -389,7 +389,7 @@ function kaseBas(i){const s=R.ks[i];if(!s)return;if(R.sec!=i){R.sec=i;R.secT=T;r
   const k=s.pop();de(`${MAL[k][0]} geri alındı`);bip(300,.12,'sine',.08,180);pop('-1',sX(i),kaY()-20,'#fff')}
 function copAt(){if(!R.ks[R.sec])return;R.ks[R.sec]=null;R.cop+=5;kotu();de('Kâse çöpe gitti, 5 lira zarar');const j=R.ks.findIndex(k=>k);if(j>=0)R.sec=j}
 const hirY=()=>{const b=tepsi(R.hir.k),t=R.hir.t,g_=cl(t/.7,0,1),s=R.hir.s;return R.hir.f=='kac'?[R.hir.x0+s*R.hir.t*520,b.y-b.p*.45]:[s*-1>0?-50+(b.x+50)*g_:450+(b.x-450)*g_,b.y-b.p*.45]};
-const hirS=()=>Math.max(1.7,2.9-S.gun*.07);
+const hirS=()=>Math.max(2.2,3.5-S.gun*.07);
 function kovala(){const[x,y]=hirY();R.hir.x0=x;R.hir.f='kac';R.hir.t=0;R.bah+=3;pop('Kış kış! +3',x,y-20,'#9cf07a');bip(900,.15,'square',.05,300)}
 function ramU(dt){
   if(R.bitti)return;
@@ -400,15 +400,15 @@ function ramU(dt){
   const dolu=R.kol.filter(c=>c&&c.f!='kir').length;if(!dolu)R.ara=Math.min(R.ara,.3);
   if(R.ara<=0&&R.i<R.n){const b=R.kol.findIndex(c=>!c);if(b>=0){const kim=R.L[R.i++],p=siparis(kim),ac_=!['erdem','cift','sargi'].includes(kim)&&S.gun>1&&Math.random()<(R.ol=='ogle'?1:R.ol=='sakin'?0:.18);
       R.kol[b]={kim,soz:R.soz[R.i-1],gur:R.i-1==R.gur,...p,al:{},p:0,b:0,ac:ac_,f:'gel',t:0,sab:1,mut:1,
-        sure:(Math.max(16,28-S.gun*1.05)*HUY[kim][0]+Object.keys(p.yan).length*4+adet(p.sip)*1.2)*(1+.08*S.r.sus)*(ac_?(R.ol=='ogle'?.78:.6):1)*({sakin:1.3,kesinti:1.15}[R.ol]||1)};bip(ac_?900:620,.08);
+        sure:(Math.max(20,33-S.gun*.95)*HUY[kim][0]+Object.keys(p.yan).length*4+adet(p.sip)*1.2)*(1+.08*S.r.sus)*(1+.25*Math.min(3,S.ind||0))*(ac_?(R.ol=='ogle'?.78:.6):1)*({sakin:1.3,kesinti:1.15}[R.ol]||1)};bip(ac_?900:620,.08);
       const kal=S.gun>2&&R.i>R.n*.4&&R.i<R.n*.75;if(kal&&!R.kalab){R.kalab=1;pop('Kalabalık saat!',200,cizgi()+110,'#ffe14a');bip(300,.4,'square',.05,900)}
-      R.ara=Math.max(2.6,5.5-S.gun*.3)*rnd(.75,1.2)*(kal?.55:1)*({festival:.82,sakin:1.15}[R.ol]||1)}}
+      R.ara=Math.max(3.1,6-S.gun*.26)*rnd(.75,1.2)*(kal?.55:1)*({festival:.82,sakin:1.15}[R.ol]||1)}}
   for(const o of R.oc)if(o.f=='pis'){const e=o.t;o.t+=dt;if(e<pismeS()&&o.t>=pismeS())bip(880,.12,'sine');if(o.t>pismeS()+payS()){o.f='yan';kotu()}}
   for(const o of R.fr)if(o.f=='pis'){const e=o.t;o.t+=dt;if(e<gyS&&o.t>=gyS)bip(760,.12,'sine');if(o.t>gyS+gyP()){o.f='yan';kotu()}}
   if(R.cy&&R.cy.f=='pis'){const e=R.cy.t;R.cy.t+=dt;if(e<cayS&&R.cy.t>=cayS)bip(1040,.1,'sine')}
   for(const k in R.yok)if((R.yok[k]-=dt)<=0)delete R.yok[k];
-  if(S.gun>=HIRG&&R.ol!='sakin'&&!R.hir&&R.i<R.n){R.hz-=dt;if(R.hz<=0){const A=acik().filter(k=>!R.yok[k]);R.hir={k:pick(A),t:0,f:'gel',s:Math.random()<.5?-1:1};R.hz=rnd(1,1.7)*Math.max(8,17-S.gun*.6)*(R.ol=='hirsiz'?.5:1);bip(700,.25,'triangle',.08,1100)}}
-  if(R.hir){R.hir.t+=dt;if(R.hir.f=='gel'&&R.hir.t>.7+hirS()){const[x]=hirY();R.yok[R.hir.k]=7;R.hir.x0=x;R.hir.f='kac';R.hir.t=0;R.hir.al=1;de(`Şopar affetmez! ${MAL[R.hir.k][0]} tepsisi gitti`);pop('Şopar affetmez',cl(x,90,310),hirY()[1]-34,'#ffe14a');kotu()}else if(R.hir.f=='kac'&&R.hir.t>1)R.hir=null}
+  if(S.gun>=HIRG&&R.ol!='sakin'&&!R.hir&&R.i<R.n){R.hz-=dt;if(R.hz<=0){const A=acik().filter(k=>!R.yok[k]);R.hir={k:pick(A),t:0,f:'gel',s:Math.random()<.5?-1:1};R.hz=rnd(1,1.7)*Math.max(11,21-S.gun*.6)*(R.ol=='hirsiz'?.5:1);bip(700,.25,'triangle',.08,1100)}}
+  if(R.hir){R.hir.t+=dt;if(R.hir.f=='gel'&&R.hir.t>.7+hirS()){const[x]=hirY();R.yok[R.hir.k]=5;R.hir.x0=x;R.hir.f='kac';R.hir.t=0;R.hir.al=1;de(`Şopar affetmez! ${MAL[R.hir.k][0]} tepsisi gitti`);pop('Şopar affetmez',cl(x,90,310),hirY()[1]-34,'#ffe14a');kotu()}else if(R.hir.f=='kac'&&R.hir.t>1)R.hir=null}
   R.kol.forEach((c,i)=>{if(!c)return;c.t+=dt;
     if(c.f=='gel'&&c.t>.5){c.f='bek';c.t=0}
     else if(c.f=='bek'){const e=c.sab;c.sab-=dt/c.sure*(c.kase?.6:1);if(e>=.25&&c.sab<.25)bip(240,.2,'square',.05);if(c.kim=='cift'&&!c.of&&c.sab<.28&&!kon){c.of=.01;bip(300,.18,'sine')}if(c.sab<=0){c.f='git';c.t=0;c.mut=0;R.kac++;R.seri=0;kotu();shake=.12;pop('Gitti!',kX(i),cizgi()-60);if(c.gur){R.bah-=20;de('Kaçan gurmeymiş! 20 lira zarar')}}}
